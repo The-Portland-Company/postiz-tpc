@@ -137,6 +137,17 @@ export const LayoutComponent = ({ children }: { children: ReactNode }) => {
                             <Logo />
                           </div>
                           <TopMenu />
+                          <a
+                            href="https://github.com/The-Portland-Company/postiz-tpc"
+                            target="_blank"
+                            rel="noreferrer"
+                            title="Source available (AGPL-3.0)"
+                            className="mt-auto text-center text-[10px] leading-tight text-textItemBlur hover:text-newTextColor"
+                          >
+                            Source
+                            <br />
+                            available
+                          </a>
                         </div>
                       </div>
                     </div>
