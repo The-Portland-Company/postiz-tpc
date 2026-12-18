@@ -43,6 +43,97 @@ export const useMenuItem = () => {
       path: '/launches',
     },
     {
+      name: t('generate', 'Generate'),
+      icon: (
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="21"
+          height="21"
+          viewBox="0 0 22 22"
+          fill="none"
+        >
+          <path
+            d="M11 2L12.9 7.1C13.1 7.6 13.4 7.9 13.9 8.1L19 10L13.9 11.9C13.4 12.1 13.1 12.4 12.9 12.9L11 18L9.1 12.9C8.9 12.4 8.6 12.1 8.1 11.9L3 10L8.1 8.1C8.6 7.9 8.9 7.6 9.1 7.1L11 2Z"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M18 3V6M19.5 4.5H16.5"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      ),
+      path: '/generate',
+    },
+    {
+      name: t('ugc', 'UGC'),
+      icon: (
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="21"
+          height="21"
+          viewBox="0 0 22 22"
+          fill="none"
+        >
+          <path
+            d="M2 6.5C2 5.4 2.9 4.5 4 4.5H13C14.1 4.5 15 5.4 15 6.5V15.5C15 16.6 14.1 17.5 13 17.5H4C2.9 17.5 2 16.6 2 15.5V6.5Z"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M15 9.5L20 6.5V15.5L15 12.5"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      ),
+      path: '/ugc',
+    },
+    {
+      name: t('demos', 'Demos'),
+      icon: (
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="21"
+          height="21"
+          viewBox="0 0 22 22"
+          fill="none"
+        >
+          <path
+            d="M2.5 5C2.5 4.2 3.2 3.5 4 3.5H18C18.8 3.5 19.5 4.2 19.5 5V14C19.5 14.8 18.8 15.5 18 15.5H4C3.2 15.5 2.5 14.8 2.5 14V5Z"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M9 7.5L13 9.5L9 11.5V7.5Z"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M7 18.5H15"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      ),
+      path: '/demos',
+    },
+    {
       name: 'Agent',
       icon: (
         <svg
