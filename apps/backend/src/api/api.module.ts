@@ -37,6 +37,7 @@ import { AutomationsController } from '@gitroom/backend/api/routes/automations.c
 import { SignatureController } from '@gitroom/backend/api/routes/signature.controller';
 import { AutopostController } from '@gitroom/backend/api/routes/autopost.controller';
 import { SetsController } from '@gitroom/backend/api/routes/sets.controller';
+import { TpcController } from '@gitroom/backend/api/routes/tpc.controller';
 import { ThirdPartyController } from '@gitroom/backend/api/routes/third-party.controller';
 import { MonitorController } from '@gitroom/backend/api/routes/monitor.controller';
 import { NoAuthIntegrationsController } from '@gitroom/backend/api/routes/no.auth.integrations.controller';
@@ -74,6 +75,7 @@ const authenticatedController = [
   SignatureController,
   AutopostController,
   SetsController,
+  TpcController,
   ThirdPartyController,
   OAuthAppController,
   ApprovedAppsController,
