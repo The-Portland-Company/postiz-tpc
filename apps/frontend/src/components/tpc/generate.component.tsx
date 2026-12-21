@@ -3,6 +3,7 @@
 import { FC, useCallback, useMemo, useState } from 'react';
 import { useFetch } from '@gitroom/helpers/utils/custom.fetch';
 import { mcpCall } from '@gitroom/frontend/components/tpc/mcp.client';
+import { CostBanner } from '@gitroom/frontend/components/tpc/cost-banner.component';
 
 const X_LIMIT = 280;
 
@@ -235,6 +236,7 @@ export const GenerateComponent: FC = () => {
           Answer a few questions, then review every draft before anything is
           scheduled. Nothing is published from this page.
         </p>
+        <CostBanner feature="generate" />
       </header>
 
       <main className="max-w-[1100px] mx-auto grid gap-[18px] grid-cols-1 min-[900px]:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] items-start">

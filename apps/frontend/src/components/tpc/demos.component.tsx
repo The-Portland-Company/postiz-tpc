@@ -3,6 +3,7 @@
 import { FC, useCallback, useState } from 'react';
 import { useFetch } from '@gitroom/helpers/utils/custom.fetch';
 import { mcpCall } from '@gitroom/frontend/components/tpc/mcp.client';
+import { CostBanner } from '@gitroom/frontend/components/tpc/cost-banner.component';
 
 interface DemoResult {
   id?: string;
@@ -112,6 +113,8 @@ export const DemosComponent: FC = () => {
             Each demo uses 15 cents of AI credit.
           </p>
         </header>
+
+        <CostBanner feature="demos" />
 
         <section className="bg-white border border-[#e2e0da] rounded-[12px] p-[22px]">
           <h2 className="text-[15px] m-0 mb-[14px]">New demo</h2>

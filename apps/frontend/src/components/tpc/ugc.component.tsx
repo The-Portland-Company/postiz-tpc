@@ -3,6 +3,7 @@
 import { FC, useCallback, useEffect, useState } from 'react';
 import { useFetch } from '@gitroom/helpers/utils/custom.fetch';
 import { mcpCall } from '@gitroom/frontend/components/tpc/mcp.client';
+import { CostBanner } from '@gitroom/frontend/components/tpc/cost-banner.component';
 
 type Platform = 'tiktok' | 'reels' | 'shorts';
 
@@ -164,6 +165,7 @@ export const UgcComponent: FC = () => {
             AI avatar clips in 9:16 (1080 x 1920) for TikTok, Reels and Shorts.
             Estimates use about 9.7 cents per second.
           </p>
+          <CostBanner feature="ugc" />
         </header>
 
         <section className="mt-[28px]">
