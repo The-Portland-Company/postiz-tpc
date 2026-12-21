@@ -1,7 +1,8 @@
 'use client';
 
-import { FC, useCallback, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useFetch } from '@gitroom/helpers/utils/custom.fetch';
+import { SampleModal } from './sample-modal.component';
 
 type Feature = 'generate' | 'ugc' | 'demos';
 
@@ -14,8 +15,6 @@ const ROWS: {
   provider: string;
   providerHref?: string;
   cost: string;
-  exampleHref?: string;
-  exampleLabel?: string;
 }[] = [
   {
     feature: 'generate',
@@ -29,8 +28,6 @@ const ROWS: {
     provider: 'HeyGen',
     providerHref: 'https://www.heygen.com',
     cost: 'est. $0.05/sec (~$1.50 per 30s TikTok/Reels clip, ~$2.25 per 45s YouTube Short)',
-    exampleHref: 'https://www.heygen.com/showcase',
-    exampleLabel: 'See an example',
   },
   {
     feature: 'demos',
@@ -38,8 +35,6 @@ const ROWS: {
     provider: 'Supademo',
     providerHref: 'https://supademo.com',
     cost: 'est. $0.15 per demo',
-    exampleHref: 'https://supademo.com/showcase',
-    exampleLabel: 'See an example (what 15 cents makes)',
   },
 ];
 
@@ -54,6 +49,7 @@ export function CostBanner({ feature }: { feature: Feature }) {
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [sampleOpen, setSampleOpen] = useState(false);
 
   const topUp = useCallback(async () => {
     setError('');
@@ -99,16 +95,26 @@ export function CostBanner({ feature }: { feature: Feature }) {
         <p className="m-0 text-[13px] text-[#1c1b19] leading-[1.5] max-w-[640px]">
           Paid from your account&rsquo;s credit balance. Minimum top-up $5.00.
         </p>
-        <button
-          type="button"
-          onClick={topUp}
-          disabled={loading}
-          aria-busy={loading}
-          className="text-[13px] font-semibold py-[8px] px-[14px] rounded-[8px] border-0 text-white cursor-pointer disabled:opacity-60 transition-colors"
-          style={{ backgroundColor: loading ? TPC_GREEN_HOVER : TPC_GREEN }}
-        >
-          {loading ? 'Opening…' : 'Add credits'}
-        </button>
+        <div className="flex items-center gap-[12px]">
+          <button
+            type="button"
+            onClick={() => setSampleOpen(true)}
+            className="text-[13px] font-semibold bg-transparent border-0 underline cursor-pointer p-0"
+            style={{ color: TPC_GREEN }}
+          >
+            See a sample
+          </button>
+          <button
+            type="button"
+            onClick={topUp}
+            disabled={loading}
+            aria-busy={loading}
+            className="text-[13px] font-semibold py-[8px] px-[14px] rounded-[8px] border-0 text-white cursor-pointer disabled:opacity-60 transition-colors"
+            style={{ backgroundColor: loading ? TPC_GREEN_HOVER : TPC_GREEN }}
+          >
+            {loading ? 'Opening…' : 'Add credits'}
+          </button>
+        </div>
       </div>
 
       {error && (
@@ -159,23 +165,7 @@ export function CostBanner({ feature }: { feature: Feature }) {
                     row.provider
                   )}
                 </td>
-                <td className="py-[6px] align-top">
-                  {row.cost}
-                  {row.exampleHref && (
-                    <>
-                      {' '}
-                      <a
-                        href={row.exampleHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline"
-                        style={{ color: TPC_GREEN }}
-                      >
-                        {row.exampleLabel}
-                      </a>
-                    </>
-                  )}
-                </td>
+                <td className="py-[6px] align-top">{row.cost}</td>
               </tr>
             );
           })}
@@ -185,6 +175,12 @@ export function CostBanner({ feature }: { feature: Feature }) {
       <p className="text-[11.5px] text-[#6b6a66] mt-[12px] m-0">
         Costs are shared across the team for now.
       </p>
+
+      <SampleModal
+        open={sampleOpen}
+        onClose={() => setSampleOpen(false)}
+        feature={feature}
+      />
     </section>
   );
 }
