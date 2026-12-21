@@ -156,12 +156,43 @@ export const SampleModal: FC<SampleModalProps> = ({ open, onClose, feature }) =>
               A short presenter-style clip, made from a script — ready for
               TikTok, Reels or Shorts.
             </p>
-            <video
-              controls
-              preload="metadata"
-              className="w-full rounded-[10px] border border-[#e2e0da]"
-              src="https://dynamic.heygen.ai/www/video/East_Austin_Home_Tour_UGC_FINAL_5hMfC7TKq.mp4"
-            />
+            <div
+              className="rounded-[10px] border border-[#e2e0da] p-[20px] flex flex-col items-center text-center"
+              style={{ backgroundColor: '#f0fdf4' }}
+            >
+              <div
+                className="flex items-center justify-center rounded-full mb-[12px]"
+                style={{
+                  width: 56,
+                  height: 56,
+                  backgroundColor: TPC_GREEN,
+                }}
+                aria-hidden="true"
+              >
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path d="M8 5v14l11-7L8 5z" fill="white" />
+                </svg>
+              </div>
+              <p className="m-0 mb-[14px] text-[13px] text-[#1c1b19] leading-[1.5] max-w-[360px]">
+                A sample video — a short presenter-style clip made from a
+                script. It opens in a new tab.
+              </p>
+              <a
+                href="https://dynamic.heygen.ai/www/video/East_Austin_Home_Tour_UGC_FINAL_5hMfC7TKq.mp4"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[13px] font-semibold py-[8px] px-[14px] rounded-[8px] text-white no-underline inline-block"
+                style={{ backgroundColor: TPC_GREEN }}
+              >
+                Watch the sample ↗
+              </a>
+            </div>
             <p className="m-0 mt-[8px] text-[11.5px] text-[#6b6a66]">
               Powered by{' '}
               <a
@@ -188,26 +219,55 @@ export const SampleModal: FC<SampleModalProps> = ({ open, onClose, feature }) =>
               product, step by step.
             </p>
             <div
-              className="rounded-[10px] border border-[#e2e0da] overflow-hidden"
-              style={{ aspectRatio: '16 / 10' }}
+              className="rounded-[10px] border border-[#e2e0da] p-[20px] flex flex-col items-center text-center"
+              style={{ backgroundColor: '#f0fdf4' }}
             >
-              <iframe
-                title="Interactive product demo sample"
-                src="https://app.supademo.com/embed/cmggyvqgc012uwl0iuhntjldt"
-                allow="fullscreen"
-                loading="lazy"
-                className="w-full h-full border-0"
-              />
-            </div>
-            <p className="m-0 mt-[8px] text-[11.5px] text-[#6b6a66]">
+              <div
+                className="flex items-center justify-center rounded-full mb-[12px]"
+                style={{
+                  width: 56,
+                  height: 56,
+                  backgroundColor: TPC_GREEN,
+                }}
+                aria-hidden="true"
+              >
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M5 3l14 9-6 1.5L16 20l-3 1.2-3-6.7L5 19V3z"
+                    fill="white"
+                  />
+                </svg>
+              </div>
+              <p className="m-0 mb-[14px] text-[13px] text-[#1c1b19] leading-[1.5] max-w-[360px]">
+                A sample demo — an interactive click-through that walks someone
+                through a product, step by step. It opens in a new tab.
+              </p>
               <a
                 href="https://app.supademo.com/demo/cmggyvqgc012uwl0iuhntjldt"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[13px] font-semibold py-[8px] px-[14px] rounded-[8px] text-white no-underline inline-block"
+                style={{ backgroundColor: TPC_GREEN }}
+              >
+                Open the demo ↗
+              </a>
+            </div>
+            <p className="m-0 mt-[8px] text-[11.5px] text-[#6b6a66]">
+              Powered by{' '}
+              <a
+                href="https://supademo.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="underline"
                 style={{ color: TPC_GREEN }}
               >
-                Open in a new tab
+                Supademo
               </a>
             </p>
           </div>
