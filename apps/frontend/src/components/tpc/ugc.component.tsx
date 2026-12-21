@@ -261,7 +261,7 @@ export const UgcComponent: FC = () => {
                 <input
                   type="text"
                   className="w-full text-[13.5px] p-[8px_10px] border border-[#e2e0da] rounded-[8px]"
-                  placeholder="HeyGen avatar id"
+                  placeholder="Avatar ID"
                   value={avatarId}
                   onChange={(e) => setAvatarId(e.target.value)}
                 />
@@ -271,7 +271,7 @@ export const UgcComponent: FC = () => {
                 <input
                   type="text"
                   className="w-full text-[13.5px] p-[8px_10px] border border-[#e2e0da] rounded-[8px]"
-                  placeholder="HeyGen voice id"
+                  placeholder="Voice ID"
                   value={voiceId}
                   onChange={(e) => setVoiceId(e.target.value)}
                 />
@@ -313,9 +313,8 @@ export const UgcComponent: FC = () => {
               </div>
             )}
             <p className="text-[12.5px] text-[#6b6a66] mt-[10px]">
-              Prepare request does not charge credits. Generate video is metered
-              and sends the request through the MCP server; it validates
-              (avatar and voice are required) before charging.
+              Preparing a request is free. Making the video uses credits (an
+              avatar and a voice are required).
             </p>
           </div>
         </section>

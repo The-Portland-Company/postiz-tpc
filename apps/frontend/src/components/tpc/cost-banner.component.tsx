@@ -8,24 +8,38 @@ type Feature = 'generate' | 'ugc' | 'demos';
 const TPC_GREEN = '#10b981';
 const TPC_GREEN_HOVER = '#059669';
 
-const ROWS: { feature: Feature; label: string; provider: string; cost: string }[] = [
+const ROWS: {
+  feature: Feature;
+  label: string;
+  provider: string;
+  providerHref?: string;
+  cost: string;
+  exampleHref?: string;
+  exampleLabel?: string;
+}[] = [
   {
     feature: 'generate',
     label: 'Generate posts',
-    provider: 'Anthropic (Claude Sonnet 5.5)',
+    provider: 'AI assistant',
     cost: 'est. ~$0.25 per generation',
   },
   {
     feature: 'ugc',
     label: 'UGC video',
-    provider: 'HeyGen (Avatar IV)',
+    provider: 'HeyGen',
+    providerHref: 'https://www.heygen.com',
     cost: 'est. $0.05/sec (~$1.50 per 30s TikTok/Reels clip, ~$2.25 per 45s YouTube Short)',
+    exampleHref: 'https://www.heygen.com/showcase',
+    exampleLabel: 'See an example',
   },
   {
     feature: 'demos',
     label: 'Product demos',
     provider: 'Supademo',
+    providerHref: 'https://supademo.com',
     cost: 'est. $0.15 per demo',
+    exampleHref: 'https://supademo.com/showcase',
+    exampleLabel: 'See an example (what 15 cents makes)',
   },
 ];
 
@@ -83,8 +97,7 @@ export function CostBanner({ feature }: { feature: Feature }) {
     >
       <div className="flex items-start justify-between gap-[16px] flex-wrap">
         <p className="m-0 text-[13px] text-[#1c1b19] leading-[1.5] max-w-[640px]">
-          Billed to: your TPC AI-credit balance for the Social Poster (app
-          “postiz”), via TPC Auth billing (Stripe). Minimum top-up $5.00.
+          Paid from your account&rsquo;s credit balance. Minimum top-up $5.00.
         </p>
         <button
           type="button"
@@ -94,7 +107,7 @@ export function CostBanner({ feature }: { feature: Feature }) {
           className="text-[13px] font-semibold py-[8px] px-[14px] rounded-[8px] border-0 text-white cursor-pointer disabled:opacity-60 transition-colors"
           style={{ backgroundColor: loading ? TPC_GREEN_HOVER : TPC_GREEN }}
         >
-          {loading ? 'Opening checkout…' : 'Top up credits'}
+          {loading ? 'Opening…' : 'Add credits'}
         </button>
       </div>
 
@@ -131,8 +144,38 @@ export function CostBanner({ feature }: { feature: Feature }) {
                 }}
               >
                 <td className="py-[6px] pr-[12px] align-top">{row.label}</td>
-                <td className="py-[6px] pr-[12px] align-top">{row.provider}</td>
-                <td className="py-[6px] align-top">{row.cost}</td>
+                <td className="py-[6px] pr-[12px] align-top">
+                  {row.providerHref ? (
+                    <a
+                      href={row.providerHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline"
+                      style={{ color: TPC_GREEN }}
+                    >
+                      {row.provider}
+                    </a>
+                  ) : (
+                    row.provider
+                  )}
+                </td>
+                <td className="py-[6px] align-top">
+                  {row.cost}
+                  {row.exampleHref && (
+                    <>
+                      {' '}
+                      <a
+                        href={row.exampleHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline"
+                        style={{ color: TPC_GREEN }}
+                      >
+                        {row.exampleLabel}
+                      </a>
+                    </>
+                  )}
+                </td>
               </tr>
             );
           })}
@@ -140,8 +183,7 @@ export function CostBanner({ feature }: { feature: Feature }) {
       </table>
 
       <p className="text-[11.5px] text-[#6b6a66] mt-[12px] m-0">
-        Usage currently bills one shared TPC service account until per-user SSO is
-        enabled.
+        Costs are shared across the team for now.
       </p>
     </section>
   );

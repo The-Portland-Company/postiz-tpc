@@ -160,7 +160,7 @@ export const DemosComponent: FC = () => {
                 Create demo
               </button>
               <span className="text-[12px] text-[#6b6a66]">
-                Metered: 15 cents per demo.
+                Uses 15 cents per demo.
               </span>
             </div>
             {status && (
